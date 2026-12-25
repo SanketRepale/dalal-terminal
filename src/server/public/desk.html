@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var m=/(?:^|;\s*)ob_theme=(light|dark)(?:;|$)/.exec(document.cookie);var t=m?m[1]:(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t;}catch(e){}})();</script>
+<title>Dalal Terminal</title>
+<link rel="stylesheet" href="/vendor/fonts.css">
+<link rel="stylesheet" href="/theme-ob.css">
+<link rel="stylesheet" href="/static/desk/desk.css">
+<script defer src="/nav-rail.js"></script>
+<script defer src="/desk-links.js"></script>
+<script defer src="/static/desk/desk.js"></script>
+</head>
+<body class="has-ob-rail desk">
+<header class="d-top">
+  <nav class="d-switch" aria-label="Main views">
+    <a href="/app/orderblock">Stocks</a><a href="/app/indices" data-nav>Indices</a><a href="/app/pulse" data-nav>Pulse</a>
+  </nav>
+  <div class="d-ribbon" id="ribbon" aria-label="Index prices"></div>
+  <button type="button" class="d-find" id="findBtn"><span>Find a symbol</span><kbd>Ctrl K</kbd></button>
+  <div class="d-status" id="status" role="status"></div>
+</header>
+<div class="d-note" id="note" hidden></div>
+<main id="view" tabindex="-1"></main>
+<dialog id="find" aria-label="Find a symbol"><input id="findIn" type="search" placeholder="Symbol or company" autocomplete="off" spellcheck="false" aria-label="Symbol or company"><div id="findList" role="listbox"></div></dialog>
+<dialog id="sheet" aria-label="Chart"></dialog>
+<div id="tip" role="tooltip" hidden></div>
+</body>
+</html>
