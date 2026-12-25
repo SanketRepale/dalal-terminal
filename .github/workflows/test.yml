@@ -20,3 +20,26 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+  first-start:
+    # what a new user does: a fresh copy, no npm install, then the start file
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      NO_OPEN: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Start with sample data
+        shell: pwsh
+        run: |
+          if ($IsWindows) { Start-Process cmd -ArgumentList '/c', 'start-demo.cmd' } else { Start-Process ./start.sh -ArgumentList '--demo' }
+          foreach ($i in 1..60) {
+            Start-Sleep 3
+            try { $r = Invoke-WebRequest http://localhost:4600/app/indices -TimeoutSec 5; if ($r.StatusCode -eq 200) { "Started after about $($i * 3) seconds"; exit 0 } } catch { }
+          }
+          throw 'The app did not start'
